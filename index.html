@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonPhoto — Світильники з фото та кастомні вироби</title>
+    <style>
+        :root {
+            --bg: #0b0b0f;
+            --card-bg: #14141d;
+            --orange: #ff6a00;
+            --white-neon: #ffffff;
+            --text: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Неонова шапка */
+        header {
+            background: rgba(11, 11, 15, 0.9);
+            border-bottom: 2px solid var(--orange);
+            box-shadow: 0 0 15px rgba(255, 106, 0, 0.4);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white-neon);
+            text-shadow: 0 0 10px var(--white-neon), 0 0 20px var(--orange);
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button, .btn {
+            background: transparent;
+            color: var(--white-neon);
+            border: 1px solid var(--orange);
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 8px rgba(255, 106, 0, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            background: var(--orange);
+            color: #000;
+            box-shadow: 0 0 20px var(--orange);
+        }
+
+        .btn-google {
+            border-color: var(--white-neon);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-google:hover {
+            background: var(--white-neon);
+            color: #000;
+            box-shadow: 0 0 20px var(--white-neon);
+        }
+
+        /* Головний блок */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, #1f140d 0%, var(--bg) 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--white-neon);
+            text-shadow: 0 0 15px var(--white-neon), 0 0 30px var(--orange);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+
+        /* Каталог */
+        .section {
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--orange);
+            text-shadow: 0 0 10px rgba(255, 106, 0, 0.6);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover {
+            border-color: var(--orange);
+            box-shadow: 0 0 20px rgba(255, 106, 0, 0.35);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--white-neon);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: var(--orange);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* Режим редагування */
+        .editing [contenteditable="true"] {
+            outline: 2px dashed var(--orange);
+            background: rgba(255, 106, 0, 0.1);
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        /* Підвал */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #222;
+            margin-top: 50px;
+            color: #888;
+        }
+
+        #editNotice {
+            display: none;
+            background: var(--orange);
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo editable" contenteditable="false">NEON<span style="color:var(--orange)">PHOTO</span></div>
+        <div class="nav-buttons">
+            <button id="editBtn" onclick="toggleEdit()">✏️ Редагувати сайт</button>
+            <button class="btn-google" onclick="googleLogin()">G Увійти через Google</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="editable" contenteditable="false">Світильники з фото людей та будь-які твої забаганки</h1>
+        <p class="editable" contenteditable="false">Перетворюємо улюблені фотографії на стильні 3D-світильники, нічники та унікальні подарунки. Виготовлення на замовлення з урахуванням усіх твоїх побажань.</p>
+        <a href="#order" class="btn">Замовити зараз</a>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title editable" contenteditable="false">Що ми виготовляємо</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 class="editable" contenteditable="false">3D Світильник із фото</h3>
+                <p class="editable" contenteditable="false">Чітке гравіювання на акрилі. Тепле, біле або кольорове підсвічування. Ідеально для портретів.</p>
+                <div class="price editable" contenteditable="false">від 750 грн</div>
+                <a href="#order" class="btn">Обрати</a>
+            </div>
+            <div class="card">
+                <h3 class="editable" contenteditable="false">Літофанія (Нічник-куля/лампа)</h3>
+                <p class="editable" contenteditable="false">Фото проявляється, коли вмикається світло всередині. Неймовірний вау-ефект у темряві.</p>
+                <div class="price editable" contenteditable="false">від 900 грн</div>
+                <a href="#order" class="btn">Обрати</a>
+            </div>
+            <div class="card">
+                <h3 class="editable" contenteditable="false">Індивідуальні забаганки</h3>
+                <p class="editable" contenteditable="false">Написи, логотипи, улюблені персонажі, мемні таблички або світильники за твоїм ескізом.</p>
+                <div class="price editable" contenteditable="false">Договірна</div>
+                <a href="#order" class="btn">Обговорити</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="order" style="text-align: center;">
+        <h2 class="section-title editable" contenteditable="false">Як замовити?</h2>
+        <p class="editable" contenteditable="false" style="max-width: 600px; margin: 0 auto 20px;">
+            Напиши нам у Telegram або зателефонуй. Скинь фото або опиши свою ідею — ми зробимо макет безкоштовно!
+        </p>
+        <div class="card" style="max-width: 500px; margin: auto;">
+            <p class="editable" contenteditable="false">📞 Телефон: +380 (XX) XXX-XX-XX</p>
+            <p class="editable" contenteditable="false" style="margin: 10px 0;">✈️ Telegram: @твій_нікнейм</p>
+            <a href="https://t.me/" target="_blank" class="btn" style="margin-top: 10px;">Написати в Telegram</a>
+        </div>
+    </section>
+
+    <footer>
+        <p class="editable" contenteditable="false">© 2026 NEON PHOTO. Усі права захищено.</p>
+    </footer>
+
+    <div id="editNotice">
+        Режим редагування увімкнено! Клікни на будь-який текст у рамці, щоб змінити його.
+    </div>
+
+    <script>
+        let isEditing = false;
+
+        // Завантаження збережених змін при відкритті сторінки
+        window.onload = () => {
+            const editables = document.querySelectorAll('.editable');
+            editables.forEach((el, index) => {
+                const saved = localStorage.getItem('neon_site_text_' + index);
+                if (saved) el.innerHTML = saved;
+            });
+        };
+
+        // Вмикання/вимикання режиму редагування
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const editables = document.querySelectorAll('.editable');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+
+            if (isEditing) {
+                document.body.classList.add('editing');
+                btn.innerText = '💾 Зберегти зміни';
+                notice.style.display = 'block';
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+            } else {
+                document.body.classList.remove('editing');
+                btn.innerText = '✏️ Редагувати сайт';
+                notice.style.display = 'none';
+                editables.forEach((el, index) => {
+                    el.setAttribute('contenteditable', 'false');
+                    localStorage.setItem('neon_site_text_' + index, el.innerHTML);
+                });
+                alert('Зміни збережено у цьому браузері!');
+            }
+        }
+
+        // Імітація входу через Google
+        function googleLogin() {
+            alert('Для реального входу через Google (з прив’язкою до твого акаунту) потрібно підключити Firebase Authentication. Зараз ти можеш користуватися кнопкою "Редагувати сайт".');
+        }
+    </script>
+</body>
+</html>
